@@ -218,3 +218,22 @@ nav ul,
         outline-offset: 3px;
     }
 }
+/* Vlastní přechod při najetí na odkaz */
+a {
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #527d56;
+}
+
+/* Omezený pohyb */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
