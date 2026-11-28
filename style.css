@@ -237,3 +237,11 @@ a:hover {
         scroll-behavior: auto !important;
     }
 }
+/* Omezení průhlednosti */
+@media (prefers-reduced-transparency: reduce) {
+    .card {
+        background-color: var(--surface);
+        backdrop-filter: none;
+        opacity: 1;
+    }
+}
