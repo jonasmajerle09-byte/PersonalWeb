@@ -45,7 +45,8 @@ table {
 }
 
 .card {
-    background-color: var(--surface);
+    background-color: rgb(255 255 255 / 70%);
+    backdrop-filter: blur(10px);
 }
 
 a {
@@ -215,6 +216,49 @@ nav ul,
 
     :focus-visible {
         outline: 3px solid #000000;
+        outline-offset: 3px;
+    }
+}
+/* Kombinace tmavého režimu a zvýšeného kontrastu */
+@media (prefers-color-scheme: dark) and (prefers-contrast: more) {
+    :root {
+        color-scheme: dark;
+        --background: #000000;
+        --text: #ffffff;
+        --surface: #000000;
+        --accent: #ffff00;
+        --border: #ffffff;
+    }
+
+    body,
+    main,
+    header,
+    footer,
+    section,
+    article,
+    .card {
+        color: #ffffff;
+        background-color: #000000;
+        border: 2px solid #ffffff;
+    }
+
+    a {
+        color: #ffff00;
+        text-decoration: underline;
+        font-weight: bold;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+        color: #ffffff;
+        background-color: #000000;
+        border: 2px solid #ffffff;
+    }
+
+    :focus-visible {
+        outline: 3px solid #ffff00;
         outline-offset: 3px;
     }
 }
