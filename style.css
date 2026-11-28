@@ -245,3 +245,34 @@ a:hover {
         opacity: 1;
     }
 }
+/* Vynucené barvy – vysoký kontrast ve Windows */
+@media (forced-colors: active) {
+    body {
+        color: CanvasText;
+        background-color: Canvas;
+    }
+
+    a {
+        color: LinkText;
+        text-decoration: underline;
+    }
+
+    .card {
+        background-color: Canvas;
+        color: CanvasText;
+        border: 2px solid ButtonText;
+    }
+
+    button {
+        color: ButtonText;
+        background-color: ButtonFace;
+        border: 2px solid ButtonText;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible {
+        outline: 3px solid Highlight;
+        outline-offset: 3px;
+    }
+}
