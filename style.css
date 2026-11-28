@@ -1,9 +1,39 @@
-/* Mobil – základní rozložení */
+
+/* Základní zobrazení – mobil */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-size: 1rem;
+    background-color: var(--background);
+    color: var(--text);
+}
+
 .container {
     width: 100%;
     padding: 1rem;
 }
 
+main {
+    width: 100%;
+    max-width: 100%;
+    padding: 1rem;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+table {
+    width: 100%;
+    max-width: 100%;
+    border-collapse: collapse;
+}
+
+/* Barevné schéma – světlý režim */
 :root {
     color-scheme: light;
 
@@ -11,11 +41,7 @@
     --text: #26352d;
     --surface: #ffffff;
     --accent: #315c3b;
-}
-
-body {
-    background-color: var(--background);
-    color: var(--text);
+    --border: #cccccc;
 }
 
 .card {
@@ -26,50 +52,169 @@ a {
     color: var(--accent);
 }
 
-.gallery {
+/* Galerie a projekty na mobilu */
+.gallery,
+#projekty {
     display: grid;
     grid-template-columns: 1fr;
     gap: 1rem;
 }
 
-nav ul {
+#projekty h2 {
+    grid-column: 1 / -1;
+}
+
+/* Navigace na mobilu */
+nav ul,
+.site-header nav ul {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
 }
 
-/* Tablet */
+.site-header nav ul {
+    padding: 0 1rem;
+    list-style: none;
+}
 
+/* Tablet – od 40em */
 @media (min-width: 40em) {
-    .gallery {
-        grid-template-columns: repeat(2, 1fr);
+    main {
+        max-width: 60rem;
+        margin: 0 auto;
     }
 
-    nav ul {
+    .gallery,
+    #projekty {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    nav ul,
+    .site-header nav ul {
         flex-direction: row;
         flex-wrap: wrap;
     }
+
+    .site-header nav ul {
+        justify-content: center;
+    }
 }
 
-/* Notebook */
+/* Notebook – od 60em */
 @media (min-width: 60em) {
+    body {
+        font-size: 1.05rem;
+    }
+
     .container {
         max-width: 75rem;
         margin: 0 auto;
     }
 
-    .gallery {
-        grid-template-columns: repeat(3, 1fr);
+    main {
+        max-width: 75rem;
+        margin: 0 auto;
+    }
+
+    #projekty {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
 
-/* Široký monitor */
+/* Široký monitor – od 80em */
 @media (min-width: 80em) {
-    .container {
+    main {
         max-width: 85rem;
     }
 
-    .gallery {
-        grid-template-columns: repeat(4, 1fr);
+    #projekty {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+/* Tmavý režim */
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+
+        --background: #181c19;
+        --text: #f1f5f1;
+        --surface: #292f2b;
+        --accent: #b5e0bd;
+        --border: #555e57;
+    }
+
+    body {
+        background-color: var(--background);
+        color: var(--text);
+    }
+
+    .site-header,
+    footer,
+    .card {
+        background-color: var(--surface);
+        color: var(--text);
+        border-color: var(--border);
+    }
+
+    a {
+        color: var(--accent);
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+        color-scheme: dark;
+    }
+}
+
+/* Zvýšený kontrast – WCAG AAA */
+@media (prefers-contrast: more) {
+    body {
+        color: #000000;
+        background-color: #ffffff;
+        background-image: none;
+    }
+
+    main,
+    header,
+    footer,
+    section,
+    article,
+    .card {
+        color: #000000;
+        background-color: #ffffff;
+        background-image: none;
+        border: 2px solid #000000;
+        box-shadow: none;
+    }
+
+    h1, h2, h3, p, li, td, th, caption {
+        color: #000000;
+    }
+
+    a {
+        color: #000000;
+        text-decoration: underline;
+        font-weight: bold;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+        color: #000000;
+        background-color: #ffffff;
+        border: 2px solid #000000;
+    }
+
+    * {
+        background-image: none !important;
+    }
+
+    :focus-visible {
+        outline: 3px solid #000000;
+        outline-offset: 3px;
     }
 }
