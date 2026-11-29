@@ -303,3 +303,8 @@ a:hover {
     padding: 0.5rem 0.75rem;
     text-decoration: underline;
 }
+address a {
+    display: inline-block;
+    padding: 0.25rem;
+    line-height: 1.5;
+}
