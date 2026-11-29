@@ -45,7 +45,8 @@ table {
 }
 
 .card {
-    background-color: var(--surface);
+    background-color: color-mix(in srgb, var(--surface) 70%, transparent);
+    backdrop-filter: blur(10px);
 }
 
 a {
@@ -235,5 +236,12 @@ a:hover {
         animation: none !important;
         transition: none !important;
         scroll-behavior: auto !important;
+    }
+}
+@media (prefers-reduced-transparency: reduce) {
+    .card {
+        background-color: var(--surface);
+        backdrop-filter: none;
+        opacity: 1;
     }
 }
