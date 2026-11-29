@@ -36,7 +36,7 @@ table {
 /* Barevné schéma – světlý režim */
 :root {
     color-scheme: light;
-
+--focus: #000000;
     --background: #f2f5f1;
     --text: #26352d;
     --surface: #ffffff;
@@ -134,7 +134,7 @@ nav ul,
 @media (prefers-color-scheme: dark) {
     :root {
         color-scheme: dark;
-
+        --focus: #ffffff;
         --background: #181c19;
         --text: #f1f5f1;
         --surface: #292f2b;
@@ -220,9 +220,8 @@ nav ul,
 a {
     transition: color 0.3s ease;
 }
-
 a:hover {
-    color: #174326;
+    text-decoration-thickness: 2px;
 }
 
 /* Omezený pohyb */
@@ -294,7 +293,7 @@ a:hover {
 
 /* Viditelné označení právě aktivního prvku */
 :focus-visible {
-    outline: 3px solid #000000;
+    outline: 3px solid var(--focus);
     outline-offset: 4px;
 }
 
@@ -303,4 +302,9 @@ a:hover {
     display: inline-block;
     padding: 0.5rem 0.75rem;
     text-decoration: underline;
+}
+address a {
+    display: inline-block;
+    padding: 0.25rem;
+    line-height: 1.5;
 }
