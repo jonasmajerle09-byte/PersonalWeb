@@ -245,3 +245,34 @@ a:hover {
         opacity: 1;
     }
 }
+/* Podpora vynucených barev */
+@media (forced-colors: active) {
+    body {
+        color: CanvasText;
+        background-color: Canvas;
+    }
+
+    a {
+        color: LinkText;
+        text-decoration: underline;
+    }
+
+    .card {
+        color: CanvasText;
+        background-color: Canvas;
+        border: 2px solid ButtonText;
+    }
+
+    button {
+        color: ButtonText;
+        background-color: ButtonFace;
+        border: 2px solid ButtonText;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible {
+        outline: 3px solid Highlight;
+        outline-offset: 3px;
+    }
+}
