@@ -220,9 +220,8 @@ nav ul,
 a {
     transition: color 0.3s ease;
 }
-
 a:hover {
-    color: #174326;
+    text-decoration-thickness: 2px;
 }
 
 /* Omezený pohyb */
