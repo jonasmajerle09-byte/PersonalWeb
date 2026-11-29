@@ -36,7 +36,7 @@ table {
 /* Barevné schéma – světlý režim */
 :root {
     color-scheme: light;
-
+--focus: #000000;
     --background: #f2f5f1;
     --text: #26352d;
     --surface: #ffffff;
@@ -134,7 +134,7 @@ nav ul,
 @media (prefers-color-scheme: dark) {
     :root {
         color-scheme: dark;
-
+        --focus: #ffffff;
         --background: #181c19;
         --text: #f1f5f1;
         --surface: #292f2b;
@@ -293,7 +293,7 @@ a:hover {
 
 /* Viditelné označení právě aktivního prvku */
 :focus-visible {
-    outline: 3px solid #000000;
+    outline: 3px solid var(--focus);
     outline-offset: 4px;
 }
 
