@@ -308,3 +308,11 @@ address a {
     padding: 0.25rem;
     line-height: 1.5;
 }
+.profilova-fotka {
+    width: 200px;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 20px auto;
+    border-radius: 12px;
+}
