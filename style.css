@@ -40,7 +40,7 @@ table {
     --background: #f2f5f1;
     --text: #26352d;
     --surface: #ffffff;
-    --accent: #315c3b;
+    --link: #315c3b;
     --border: #cccccc;
 }
 
@@ -50,7 +50,7 @@ table {
 }
 
 a {
-    color: var(--accent);
+    color: var(--link);
 }
 
 /* Galerie a projekty na mobilu */
@@ -141,7 +141,7 @@ nav ul,
         --background: #181c19;
         --text: #f1f5f1;
         --surface: #292f2b;
-        --accent: #b5e0bd;
+        --link: #b5e0bd;
         --border: #555e57;
     }
 
@@ -159,7 +159,7 @@ nav ul,
     }
 
     a {
-        color: var(--accent);
+        color: var(--link);
     }
 
     button,
